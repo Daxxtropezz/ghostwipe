@@ -124,6 +124,10 @@ jobs:
       - name: Test terminal theme
         run: python3 tests/test_theme.py
 
+      - name: Test cleanup and logging security
+        if: matrix.platform == 'linux'
+        run: python3 tests/test_security.py
+
       - name: Test version
         run: |
           output="$("${{ steps.bash.outputs.path }}" ./ghostwipe --version)"

@@ -9,7 +9,7 @@
 <p><strong>Cross-Platform Maintenance & Cleanup Utility for Linux and macOS</strong></p>
 
 <p>
-  <img src="https://img.shields.io/badge/version-2.1.2-blue.svg">
+  <img src="https://img.shields.io/badge/version-2.1.4-blue.svg">
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS-orange.svg">
   <img src="https://img.shields.io/badge/package-APT%20%7C%20Homebrew-informational.svg">
   <img src="https://img.shields.io/badge/license-MIT-blue.svg">
@@ -103,7 +103,7 @@ The main `ghostwipe` CLI supports:
 
 - Debian or Ubuntu
 - `apt-get`
-- `sudo` for system-level maintenance unless already running as root
+- `sudo` for system-level maintenance (run Ghostwipe as your normal user)
 - systemd `journalctl` is optional; journal cleanup is skipped if unavailable
 
 ### macOS Requirements
@@ -362,7 +362,9 @@ ghostwipe --dry-run clean
 ghostwipe --dry-run deep-clean
 ```
 
-Package manager commands are printed instead of executed in dry-run mode. Files targeted by cleanup are listed without being deleted.
+Package manager commands are printed instead of executed in dry-run mode. Files targeted by cleanup are listed without being deleted. Dry-run does not request sudo or write logs.
+
+Starting in v2.1.4, temporary and cache cleanup only removes files owned by the current user, does not follow directory symlinks, and preserves directories. Custom cache locations must be dedicated cache directories under your home directory. Run Ghostwipe as a normal user. Logs require a private user-owned state directory (0700) and a regular single-link log file (0600); unsafe log paths are skipped.
 
 ---
 
