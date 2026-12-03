@@ -72,16 +72,59 @@ chmod 600 "$LOGFILE" 2>/dev/null || true
 # Output helpers
 # ------------------------------------------------------------------------------
 
+# Native ANSI palette; no external colorizer is required.
+BLUE='94'
+CYAN='96'
+TEAL='36'
+MUTED='34'
+AMBER='33'
+RED='31'
+
 supports_color() {
-    [[ -t 1 && -z "${NO_COLOR:-}" ]]
+    local fd="${1:-1}"
+    [[ -t "$fd" && -z "${NO_COLOR:-}" && "${TERM:-dumb}" != "dumb" ]]
 }
 
-colorize() {
-    if supports_color && command -v lolcat >/dev/null 2>&1; then
-        lolcat
+styled() {
+    local color="$1" message="$2" fd="${3:-1}"
+    if supports_color "$fd"; then
+        printf '\033[%sm%s\033[0m' "$color" "$message" >&"$fd"
     else
-        cat
+        printf '%s' "$message" >&"$fd"
     fi
+}
+
+blue_lines() {
+    local color="$1" line
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        styled "$color" "$line"
+        printf '\n'
+    done
+}
+
+section() {
+    styled "1;$BLUE" "$1"
+    printf '\n'
+    styled "$MUTED" '--------------------------------------------'
+    printf '\n'
+}
+
+field() {
+    local label
+    printf -v label '%-12s' "$1"
+    styled "$TEAL" "$label"
+    printf ' : %s\n' "$2"
+}
+
+status_line() {
+    local color="$1" label="$2" message="$3" fd="${4:-1}"
+    styled "1;$color" "[$label]" "$fd"
+    printf ' %s\n' "$message" >&"$fd"
+}
+
+menu_item() {
+    styled "1;$BLUE" "[$1]"
+    printf ' %s\n' "$2"
 }
 
 log() {
@@ -89,22 +132,22 @@ log() {
 }
 
 info() {
-    printf '[INFO] %s\n' "$*"
+    status_line "$BLUE" INFO "$*"
     log "INFO: $*"
 }
 
 success() {
-    printf '[SUCCESS] %s\n' "$*"
+    status_line "$CYAN" SUCCESS "$*"
     log "SUCCESS: $*"
 }
 
 warning() {
-    printf '[WARNING] %s\n' "$*" >&2
+    status_line "$AMBER" WARNING "$*" 2
     log "WARNING: $*"
 }
 
 error() {
-    printf '[ERROR] %s\n' "$*" >&2
+    status_line "$RED" ERROR "$*" 2
     log "ERROR: $*"
 }
 
@@ -155,7 +198,8 @@ require_sudo() {
 
 run_cmd() {
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        printf '[DRY-RUN] '
+        styled "$CYAN" '[DRY-RUN]'
+        printf ' '
         printf '%q ' "$@"
         printf '\n'
         log "DRY-RUN: $*"
@@ -178,35 +222,84 @@ run_root() {
 # Display
 # ------------------------------------------------------------------------------
 
+show_brand() {
+    local -a skull=(
+        '    .-"""-.'
+        '   /       \'
+        '  |  O   O  |'
+        '  |    ^    |'
+        '   \  ===  /'
+        '    | | | |'
+        "    '-----'"
+    )
+    local -a wordmark=()
+    local title line cols=80 width=0 i rows offset
+
+    if command -v figlet >/dev/null 2>&1 && title="$(figlet -w 120 -f slant Ghostwipe 2>/dev/null)" && [[ -n "$title" ]]; then
+        :
+    else
+        title='Ghostwipe'
+    fi
+    while IFS= read -r line; do
+        wordmark+=("$line")
+        if (( ${#line} > width )); then width=${#line}; fi
+    done <<< "$title"
+
+    if [[ -t 1 ]] && command -v tput >/dev/null 2>&1; then
+        cols="$(tput cols 2>/dev/null || printf '80')"
+        if [[ ! "$cols" =~ ^[1-9][0-9]*$ ]]; then cols=80; fi
+    fi
+
+    if (( cols < width + 17 )); then
+        # Very narrow terminals use a plain title rather than a wrapped Figlet logo.
+        if (( cols < width )); then wordmark=(Ghostwipe); fi
+        printf '%s\n' "${skull[@]}" | blue_lines "1;$CYAN"
+        printf '\n'
+        printf '%s\n' "${wordmark[@]}" | blue_lines "1;$BLUE"
+        return
+    fi
+
+    rows=${#skull[@]}
+    if (( ${#wordmark[@]} > rows )); then rows=${#wordmark[@]}; fi
+    offset=$(( (rows - ${#wordmark[@]}) / 2 ))
+    for (( i=0; i<rows; i++ )); do
+        printf -v line '%-15s' "${skull[i]:-}"
+        styled "1;$CYAN" "$line"
+        if (( i >= offset && i - offset < ${#wordmark[@]} )); then
+            printf '  '
+            styled "1;$BLUE" "${wordmark[i-offset]}"
+        fi
+        printf '\n'
+    done
+}
+
 show_banner() {
-    if [[ -t 1 && "${TERM:-}" != "dumb" ]]; then
+    if supports_color; then
         clear 2>/dev/null || true
     fi
 
-    if command -v figlet >/dev/null 2>&1; then
-        figlet -f slant "Ghostwipe" | colorize
-    else
-        echo "Ghostwipe" | colorize
-    fi
+    show_brand
 
     echo
-    echo "Cross-Platform Maintenance & Cleanup Utility" | colorize
-    echo "Author     : $AUTHOR" | colorize
-    echo "Version    : $APP_VERSION" | colorize
-    echo "Repository : $REPOSITORY" | colorize
-    echo "--------------------------------------------" | colorize
-    echo "Hostname   : $(hostname)" | colorize
-    echo "User       : $(whoami)" | colorize
-    echo "OS         : $PLATFORM_NAME" | colorize
-    echo "Platform   : $PLATFORM" | colorize
-    echo "Arch       : $ARCH" | colorize
-    echo "Kernel     : $(uname -r)" | colorize
-    echo "Date       : $(date '+%Y-%m-%d %H:%M:%S')" | colorize
+    styled "$CYAN" 'Cross-Platform Maintenance & Cleanup Utility'
+    printf '\n\n'
+    field 'Author' "$AUTHOR"
+    field 'Version' "$APP_VERSION"
+    field 'Repository' "$REPOSITORY"
+    echo
+    section 'SYSTEM OVERVIEW'
+    field 'Hostname' "$(hostname)"
+    field 'User' "$(whoami)"
+    field 'OS' "$PLATFORM_NAME"
+    field 'Platform' "$PLATFORM"
+    field 'Arch' "$ARCH"
+    field 'Kernel' "$(uname -r)"
+    field 'Date' "$(date '+%Y-%m-%d %H:%M:%S')"
 
     if [[ "$PLATFORM" == "linux" ]]; then
-        echo "Codename   : $DISTRO_CODENAME" | colorize
+        field 'Codename' "$DISTRO_CODENAME"
     else
-        echo "Build      : $DISTRO_CODENAME" | colorize
+        field 'Build' "$DISTRO_CODENAME"
     fi
 
     echo
@@ -234,19 +327,20 @@ show_system_info() {
     require_supported_platform
     show_banner
 
-    if command -v fastfetch >/dev/null 2>&1; then
-        fastfetch
-    elif command -v neofetch >/dev/null 2>&1; then
-        neofetch
+    section 'SYSTEM INFORMATION'
+    # Fetch tools render in plain text so their own rainbow palettes do not leak.
+    local details
+    if command -v fastfetch >/dev/null 2>&1 && details="$(fastfetch --pipe true 2>/dev/null)"; then
+        printf '%s\n' "$details" | blue_lines "$CYAN"
+    elif command -v neofetch >/dev/null 2>&1 && details="$(neofetch --stdout 2>/dev/null)"; then
+        printf '%s\n' "$details" | blue_lines "$CYAN"
     else
-        echo "System Information Summary:"
-        echo "---------------------------"
-        echo "Operating System : $PLATFORM_NAME"
-        echo "Architecture     : $ARCH"
-        echo "Kernel           : $(uname -r)"
-        echo "Uptime           : $(uptime_summary)"
-        echo "Memory           : $(memory_summary)"
-        echo "Root Disk        : $(df -h / | awk 'NR==2 {print $3 "/" $2 " (" $5 ")"}')"
+        field 'OS' "$PLATFORM_NAME"
+        field 'Architecture' "$ARCH"
+        field 'Kernel' "$(uname -r)"
+        field 'Uptime' "$(uptime_summary)"
+        field 'Memory' "$(memory_summary)"
+        field 'Root Disk' "$(df -h / | awk 'NR==2 {print $3 "/" $2 " (" $5 ")"}')"
     fi
 
     echo
@@ -500,8 +594,7 @@ doctor() {
 
     local failures=0
 
-    echo "Ghostwipe Doctor"
-    echo "----------------"
+    section "Ghostwipe Doctor"
     printf 'OS:                %s\n' "$PLATFORM_NAME"
     printf 'Platform:          %s\n' "$PLATFORM"
     printf 'Architecture:      %s\n' "$ARCH"
@@ -534,8 +627,12 @@ doctor() {
     printf 'figlet:            '
     command -v figlet >/dev/null 2>&1 && echo "installed" || echo "optional / not installed"
 
-    printf 'lolcat:            '
-    command -v lolcat >/dev/null 2>&1 && echo "installed" || echo "optional / not installed"
+    printf 'Terminal theme:    '
+    if supports_color; then
+        echo 'blue (native ANSI)'
+    else
+        echo 'plain text'
+    fi
 
     printf 'Log file:          %s\n' "$LOGFILE"
 
@@ -594,6 +691,9 @@ Global options:
   -h, --help      Show help
   -v, --version   Show version
 
+Terminal colors:
+  Blue ANSI theme on interactive terminals; set NO_COLOR=1 for plain text.
+
 Examples:
   ghostwipe clean
   ghostwipe --dry-run clean
@@ -615,17 +715,21 @@ show_menu() {
     while true; do
         show_banner
 
-        echo "[1] System / Package Update" | colorize
-        echo "[2] Safe Cleanup (Recommended)" | colorize
-        echo "[3] Deep Cleanup" | colorize
-        echo "[4] System Information" | colorize
-        echo "[5] Full Maintenance" | colorize
-        echo "[6] Doctor / Diagnostics" | colorize
-        echo "[7] View Log" | colorize
-        echo "[0] Exit" | colorize
+        section 'MAINTENANCE MENU'
+        menu_item 1 'System / Package Update'
+        menu_item 2 'Safe Cleanup (Recommended)'
+        menu_item 3 'Deep Cleanup'
+        menu_item 4 'System Information'
+        menu_item 5 'Full Maintenance'
+        menu_item 6 'Doctor / Diagnostics'
+        menu_item 7 'View Log'
+        menu_item 0 'Exit'
         echo
 
-        read -rp "Select an option: " option
+        if [[ -t 0 ]]; then
+            styled "1;$CYAN" 'Select an option: ' 2
+        fi
+        read -r option
         echo
 
         case "$option" in
@@ -637,7 +741,8 @@ show_menu() {
             6) doctor ;;
             7) show_log ;;
             0)
-                echo "Goodbye." | colorize
+                styled "$CYAN" 'Goodbye.'
+                printf '\n'
                 return 0
                 ;;
             *)
