@@ -3,14 +3,14 @@
 # ==============================================================================
 # Ghostwipe
 # Cross-Platform Maintenance & Cleanup Utility
-# Version: 2.1.2
+# Version: 2.1.4
 # Author: Daxxtropezz
 # Repository: https://github.com/Daxxtropezz/ghostwipe
 # ==============================================================================
 
 set -Eeuo pipefail
 
-APP_VERSION="2.1.2"
+APP_VERSION="2.1.4"
 AUTHOR="Daxxtropezz"
 REPOSITORY="https://github.com/Daxxtropezz/ghostwipe"
 
@@ -59,14 +59,32 @@ fi
 
 LOGFILE="$STATE_DIR/ghostwipe.log"
 
-mkdir -p "$STATE_DIR" 2>/dev/null || {
-    STATE_DIR="${TMPDIR:-/tmp}/ghostwipe-${USER:-user}"
-    LOGFILE="$STATE_DIR/ghostwipe.log"
-    mkdir -p "$STATE_DIR"
+# Never use a predictable shared temporary directory for private logs.
+# Version/help do not create files. Logging is disabled for root and dry-runs.
+private_log() {
+    [[ "$EUID" -ne 0 && "$DRY_RUN" -eq 0 && "$STATE_DIR" == /* ]] || return 1
+    [[ ! -L "$STATE_DIR" ]] || return 1
+    (umask 077; mkdir -p -- "$STATE_DIR") 2>/dev/null || return 1
+    [[ -d "$STATE_DIR" && -O "$STATE_DIR" && ! -L "$STATE_DIR" ]] || return 1
+    # Reject shared directories and links, including pre-existing hard links.
+    local mode links
+    if [[ "$PLATFORM" == linux ]]; then
+        mode="$(stat -c %a -- "$STATE_DIR")" || return 1
+    else
+        mode="$(stat -f %Lp "$STATE_DIR")" || return 1
+    fi
+    [[ "$mode" == 700 ]] || return 1
+    if [[ ! -e "$LOGFILE" && ! -L "$LOGFILE" ]]; then
+        (umask 077; set -o noclobber; : > "$LOGFILE") 2>/dev/null || return 1
+    fi
+    [[ -f "$LOGFILE" && -O "$LOGFILE" && ! -L "$LOGFILE" ]] || return 1
+    if [[ "$PLATFORM" == linux ]]; then
+        links="$(stat -c '%h:%a' -- "$LOGFILE")" || return 1
+    else
+        links="$(stat -f '%l:%Lp' "$LOGFILE")" || return 1
+    fi
+    [[ "$links" == 1:600 ]]
 }
-
-touch "$LOGFILE" 2>/dev/null || true
-chmod 600 "$LOGFILE" 2>/dev/null || true
 
 # ------------------------------------------------------------------------------
 # Output helpers
@@ -128,6 +146,7 @@ menu_item() {
 }
 
 log() {
+    private_log || return 0
     printf '[%s] %s\n' "$(date '+%F %T')" "$*" >> "$LOGFILE" 2>/dev/null || true
 }
 
@@ -183,7 +202,15 @@ require_supported_platform() {
     esac
 }
 
+require_unprivileged() {
+    if [[ "$EUID" -eq 0 && "$DRY_RUN" -eq 0 ]]; then
+        error "Run Ghostwipe as your normal user; it requests sudo only for package and journal maintenance."
+        exit 1
+    fi
+}
+
 require_sudo() {
+    [[ "$DRY_RUN" -eq 0 ]] || return 0
     if [[ "$(id -u)" -eq 0 ]]; then
         return 0
     fi
@@ -247,7 +274,7 @@ show_brand() {
 
     if [[ -t 1 ]] && command -v tput >/dev/null 2>&1; then
         cols="$(tput cols 2>/dev/null || printf '80')"
-        if [[ ! "$cols" =~ ^[1-9][0-9]*$ ]]; then cols=80; fi
+        if [[ ! "$cols" =~ ^[1-9][0-9]{0,3}$ ]]; then cols=80; fi
     fi
 
     if (( cols < width + 17 )); then
@@ -379,6 +406,7 @@ macos_updates() {
 }
 
 run_updates() {
+    require_unprivileged
     require_supported_platform
 
     echo
@@ -396,71 +424,57 @@ run_updates() {
 # ------------------------------------------------------------------------------
 
 cleanup_owned_files() {
-    local directory="$1"
-    local days="$2"
-
-    [[ -d "$directory" ]] || return 0
-
-    info "Removing files older than $days day(s) from $directory..."
-
+    local directory="$1" days="$2"
+    [[ "$directory" == /* && "$directory" != / && -d "$directory" && ! -L "$directory" ]] || return 0
+    info "Removing owned files older than $days day(s) from $directory..."
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        find "$directory" -xdev -type f -mtime "+$days" -print 2>/dev/null || true
+        find -P "$directory" -xdev -uid "$EUID" -type f -mtime "+$days" -print 2>/dev/null || warning "Some files could not be inspected."
     else
-        find "$directory" -xdev -type f -mtime "+$days" -delete 2>/dev/null || true
-        find "$directory" -xdev -type d -empty -delete 2>/dev/null || true
+        find -P "$directory" -xdev -uid "$EUID" -type f -mtime "+$days" -delete 2>/dev/null || warning "Some files could not be removed."
     fi
 }
 
 cleanup_linux_temp_files() {
-    local days="$1"
-    require_sudo
-
+    local days="$1" directory
     for directory in /tmp /var/tmp; do
-        [[ -d "$directory" ]] || continue
-        info "Removing regular files older than $days day(s) from $directory..."
-
-        if [[ "$DRY_RUN" -eq 1 ]]; then
-            if [[ "$(id -u)" -eq 0 ]]; then
-                find "$directory" -xdev -type f -mtime "+$days" -print 2>/dev/null || true
-            else
-                sudo find "$directory" -xdev -type f -mtime "+$days" -print 2>/dev/null || true
-            fi
-        else
-            if [[ "$(id -u)" -eq 0 ]]; then
-                find "$directory" -xdev -type f -mtime "+$days" -delete 2>/dev/null || true
-            else
-                sudo find "$directory" -xdev -type f -mtime "+$days" -delete 2>/dev/null || true
-            fi
-        fi
+        cleanup_owned_files "$directory" "$days"
     done
 }
 
 cleanup_macos_temp_files() {
-    local days="$1"
-    local user_tmp="${TMPDIR:-}"
-
-    if [[ -z "$user_tmp" ]] && command -v getconf >/dev/null 2>&1; then
-        user_tmp="$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || true)"
+    local days="$1" user_tmp physical
+    # Do not trust an arbitrary TMPDIR for recursive deletion.
+    user_tmp="$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || true)"
+    user_tmp="${user_tmp%/}"
+    if [[ -n "$user_tmp" && -d "$user_tmp" && ! -L "$user_tmp" && -O "$user_tmp" ]]; then
+        physical="$(cd -P -- "$user_tmp" && pwd -P)" || return 0
+        case "$physical" in
+            /private/var/folders/*/T) cleanup_owned_files "$physical" "$days"; return ;;
+        esac
     fi
-
-    if [[ -n "$user_tmp" && -d "$user_tmp" ]]; then
-        cleanup_owned_files "$user_tmp" "$days"
-    else
-        warning "Could not determine the macOS per-user temporary directory; skipping temporary-file cleanup."
-    fi
+    warning "Could not validate the macOS per-user temporary directory; skipping temporary-file cleanup."
 }
 
 cleanup_user_cache() {
-    local days="$1"
-    local cache_dir
-
+    local days="$1" cache_dir physical home_dir leaf
     if [[ "$PLATFORM" == "macos" ]]; then
         cache_dir="$HOME/Library/Caches"
     else
         cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
     fi
-
-    cleanup_owned_files "$cache_dir" "$days"
+    [[ -d "$cache_dir" ]] || return 0
+    if [[ "$cache_dir" != /* || -L "${cache_dir%/}" || ! -O "$cache_dir" ]]; then
+        warning "Skipping unsafe cache directory."
+        return 0
+    fi
+    physical="$(cd -P -- "$cache_dir" && pwd -P)" || return 0
+    home_dir="$(cd -P -- "$HOME" && pwd -P)" || return 0
+    leaf="${physical##*/}"
+    if [[ "$home_dir" != / && "$physical" == "$home_dir/"* && ( "$leaf" == .cache || "$leaf" == cache || "$leaf" == Caches || "$leaf" == caches ) ]]; then
+        cleanup_owned_files "$physical" "$days"
+    else
+        warning "Skipping cache outside a dedicated cache directory under HOME."
+    fi
 }
 
 vacuum_linux_journal() {
@@ -506,6 +520,7 @@ cleanup_package_cache() {
 # ------------------------------------------------------------------------------
 
 safe_cleanup() {
+    require_unprivileged
     require_supported_platform
 
     echo
@@ -545,7 +560,8 @@ confirm_deep_cleanup() {
     echo
     echo "Ghostwipe does not blindly wipe /tmp, /var/tmp, /var/log, or your entire cache directory."
     echo
-    read -rp "Type WIPE to continue: " confirm
+    local confirm
+    read -rp "Type WIPE to continue: " confirm || return 1
 
     [[ "$confirm" == "WIPE" ]]
 }
@@ -559,6 +575,7 @@ deep_cleanup() {
     fi
 
     echo
+    require_unprivileged
     info "Starting deep cleanup..."
 
     if [[ "$PLATFORM" == "linux" ]]; then
@@ -646,7 +663,7 @@ doctor() {
 }
 
 show_log() {
-    if [[ ! -s "$LOGFILE" ]]; then
+    if ! private_log || [[ ! -s "$LOGFILE" ]]; then
         info "No Ghostwipe log entries yet."
         return 0
     fi
@@ -704,6 +721,8 @@ Examples:
 Safety:
   Ghostwipe uses age-bounded cleanup and does not blindly erase /var/log,
   system-wide temporary directories, or entire user cache directories.
+  Temporary/cache cleanup is limited to files owned by the current user.
+  Run as a normal user; only package/journal maintenance requests sudo.
   On macOS, unified/system logs are left to macOS.
 
 EOF
@@ -712,6 +731,7 @@ EOF
 show_menu() {
     require_supported_platform
 
+    local option
     while true; do
         show_banner
 
@@ -729,7 +749,7 @@ show_menu() {
         if [[ -t 0 ]]; then
             styled "1;$CYAN" 'Select an option: ' 2
         fi
-        read -r option
+        read -r option || return 0
         echo
 
         case "$option" in
@@ -752,7 +772,7 @@ show_menu() {
 
         if [[ "$option" =~ ^[1-7]$ ]]; then
             echo
-            read -rp "Press Enter to continue..."
+            read -rp "Press Enter to continue..." || return 0
         fi
     done
 }
