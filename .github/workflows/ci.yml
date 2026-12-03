@@ -6,11 +6,13 @@ on:
       - main
     paths:
       - "ghostwipe"
+      - "tests/**"
       - ".github/workflows/ci.yml"
 
   pull_request:
     paths:
       - "ghostwipe"
+      - "tests/**"
       - ".github/workflows/ci.yml"
 
   workflow_dispatch:
@@ -118,6 +120,9 @@ jobs:
           uname -a
           uname -m
           "${{ steps.bash.outputs.path }}" --version | head -1
+
+      - name: Test terminal theme
+        run: python3 tests/test_theme.py
 
       - name: Test version
         run: |

@@ -1,0 +1,3 @@
+powershell -NoProfile -ExecutionPolicy Bypass -File ./windows-maintenance.ps1
+# powershell -NoProfile -ExecutionPolicy Bypass -File ./windows-maintenance.ps1
+# powershell -NoProfile -ExecutionPolicy Bypass -File ./update-windows-apps.ps1

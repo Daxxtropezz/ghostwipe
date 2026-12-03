@@ -11,7 +11,7 @@ Homepage: https://github.com/daxxtropezz/ghostwipe
 Package: ghostwipe
 Architecture: all
 Depends:
- ${misc:Depends}, bash, figlet, lolcat, fastfetch
+ ${misc:Depends}, bash, figlet, fastfetch
 Description: Linux maintenance and cache cleaning utility
  Ghostwipe automates package updates, cache cleanup,
  temporary file removal, journal maintenance, and

@@ -46,6 +46,8 @@ On macOS, Ghostwipe intentionally leaves unified/system logs to macOS instead of
 
 ## Preview
 
+The screenshots below show the previous terminal palette. The current CLI uses a cyan ASCII skull beside the blue Ghostwipe wordmark (stacked on narrow terminals), with amber warnings, red errors, and plain text for redirected output or `NO_COLOR=1`.
+
 <p align="center">
   <img src="assets/screenshot-1.png" alt="Ghostwipe Screenshot 1" width="500">
   <img src="assets/screenshot-2.png" alt="Ghostwipe Screenshot 2" width="500">
@@ -67,7 +69,8 @@ On macOS, Ghostwipe intentionally leaves unified/system logs to macOS instead of
 - Explicit confirmation for deep cleanup
 - Persistent per-user logging
 - `doctor` diagnostics command
-- Optional `figlet`, `lolcat`, `fastfetch`, or `neofetch` integration
+- Native blue ANSI terminal theme with a built-in ASCII skull and `NO_COLOR` support
+- Optional `figlet`, `fastfetch`, or `neofetch` integration
 - Architecture reporting for Intel/AMD and ARM systems
 
 ### Safety Improvements in v2.1.2

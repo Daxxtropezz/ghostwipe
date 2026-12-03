@@ -1,0 +1,564 @@
+[Sun 10/11/2026 22:05:57.14] Detected:
+
+Microsoft Windows [Version 10.0.26200.9550]
+OS Name:                       Microsoft Windows 11 Pro
+OS Version:                    10.0.26200 N/A Build 26200
+
+Vendor Name    IdentifyingNumber
+------ ----    -----------------
+MSI    MS-7A70 Default string   
+
+
+[Sun 10/11/2026 22:06:02.11] Capturing baseline memory usage before modifications...
+[Sun 10/11/2026 22:06:09.98] ================================================================
+[Sun 10/11/2026 22:06:09.98] MEMORY SNAPSHOT: BEFORE SYSTEM AND USER OPTIMIZATIONS
+[Sun 10/11/2026 22:06:09.99] Captured: 2026-10-11 22:06:09
+[Sun 10/11/2026 22:06:10.00] ================================================================
+[Sun 10/11/2026 22:06:10.01] Installed physical memory : 15.90 GB
+[Sun 10/11/2026 22:06:10.02] Usable physical memory    : 15.90 GB
+[Sun 10/11/2026 22:06:10.03] Physical memory in use    : 8.94 GB (56.3 percent)
+[Sun 10/11/2026 22:06:10.04] Available physical memory : 6.95 GB
+[Sun 10/11/2026 22:06:10.05] Hardware reserved memory  : 0 MB
+[Sun 10/11/2026 22:06:10.05] Committed memory          : 9.85 GB
+[Sun 10/11/2026 22:06:10.07] Commit limit              : 19.90 GB
+[Sun 10/11/2026 22:06:10.08] Commit utilization        : 49.5 percent
+[Sun 10/11/2026 22:06:10.08] System cache              : 221 MB
+[Sun 10/11/2026 22:06:10.09] Paged pool                : 370 MB
+[Sun 10/11/2026 22:06:10.10] Nonpaged pool             : 249 MB
+[Sun 10/11/2026 22:06:10.11] Memory compression        : 366 MB
+[Sun 10/11/2026 22:06:10.12] Running processes         : 172
+[Sun 10/11/2026 22:06:10.13] svchost process count     : 44
+[Sun 10/11/2026 22:06:10.14] svchost working set       : 933 MB
+[Sun 10/11/2026 22:06:10.15] svchost private memory    : 280 MB
+[Sun 10/11/2026 22:06:10.16] Top processes by working set:
+[Sun 10/11/2026 22:06:10.16] brave                        PID=4564    WorkingSet=    803 MB Private=    254 MB
+[Sun 10/11/2026 22:06:10.17] brave                        PID=7476    WorkingSet=    516 MB Private=    432 MB
+[Sun 10/11/2026 22:06:10.18] explorer                     PID=6684    WorkingSet=    422 MB Private=    180 MB
+[Sun 10/11/2026 22:06:10.19] MsMpEng                      PID=4772    WorkingSet=    402 MB Private=    365 MB
+[Sun 10/11/2026 22:06:10.20] Memory Compression           PID=2076    WorkingSet=    366 MB Private=      1 MB
+[Sun 10/11/2026 22:06:10.21] brave                        PID=10372   WorkingSet=    327 MB Private=    341 MB
+[Sun 10/11/2026 22:06:10.22] brave                        PID=11788   WorkingSet=    319 MB Private=    338 MB
+[Sun 10/11/2026 22:06:10.23] brave                        PID=7792    WorkingSet=    319 MB Private=    201 MB
+[Sun 10/11/2026 22:06:10.24] brave                        PID=11992   WorkingSet=    316 MB Private=    330 MB
+[Sun 10/11/2026 22:06:10.25] brave                        PID=8176    WorkingSet=    311 MB Private=    324 MB
+[Sun 10/11/2026 22:06:10.26] ================================================================
+[Sun 10/11/2026 22:06:10.28] Before anything is modified - creating a system restore point.
+[Sun 10/11/2026 22:06:10.29] Ensuring System Restore is enabled on C:...
+[Sun 10/11/2026 22:06:10.73] System Restore enablement command completed successfully.
+[Sun 10/11/2026 22:06:10.74] Checking restore-point support services...
+VSS: State=Stopped; StartMode=Manual
+swprv: State=Stopped; StartMode=Manual
+Starting Volume Shadow Copy service...
+Restore-point support services are prepared.
+[Sun 10/11/2026 22:06:12.32] Setting restore-point creation frequency override...
+The operation completed successfully.
+[Sun 10/11/2026 22:06:12.40] Creating restore point...
+Restore point command completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:29.00] Removed the temporary SystemRestorePointCreationFrequency override.
+[Sun 10/11/2026 22:06:29.01] Restore point created successfully.
+[Sun 10/11/2026 22:06:29.03] **********************************************************
+[Sun 10/11/2026 22:06:29.05] Starting System Optimizations
+[Sun 10/11/2026 22:06:29.06] **********************************************************
+[Sun 10/11/2026 22:06:29.08] Setting Hibernation Mode based on PC chassis type
+[Sun 10/11/2026 22:06:29.09] Should be disabled for desktops-especially with SSD or NVME
+[Sun 10/11/2026 22:06:29.11] Detecting chassis type set by manufacturer
+[Sun 10/11/2026 22:06:29.66] Detected chassis category: Desktop
+[Sun 10/11/2026 22:06:29.68] Desktop detected - disabling hibernation and fast startup mode
+[Sun 10/11/2026 22:06:29.72] Hibernation disabled successfully.
+[Sun 10/11/2026 22:06:29.73] Restoring the much beloved F8 Startup menu availability - WHY DID THEY REMOVE THAT
+The operation completed successfully.
+[Sun 10/11/2026 22:06:29.81] Legacy F8 boot menu enabled successfully.
+[Sun 10/11/2026 22:06:29.83] Optimizing windows virtual memory settings to prevent system hangs
+[Sun 10/11/2026 22:06:29.84] This helps on low memory conditions due to SwapFile expansion delay
+[Sun 10/11/2026 22:06:30.79] Virtual-memory configuration completed successfully.
+[Sun 10/11/2026 22:06:30.81] Enable Modern SvHost split process grouping behaviour according to currently installed RAM
+[Sun 10/11/2026 22:06:30.83] This changes the svhost process grouping to an optimized state based on installed RAM
+[Sun 10/11/2026 22:06:30.85] Works up to around 4TB of RAM - after that theres no noticeable improvement
+[Sun 10/11/2026 22:06:31.55] Installed RAM: 16777216 KB
+The operation completed successfully.
+[Sun 10/11/2026 22:06:31.60] SvcHostSplitThresholdInKB configured successfully.
+[Sun 10/11/2026 22:06:31.63] Setting Windows Services to Optimized State
+[Sun 10/11/2026 22:06:31.65] **********************************************************
+[Sun 10/11/2026 22:06:31.67] Starting Services Optimizations
+[Sun 10/11/2026 22:06:31.68] **********************************************************
+[Sun 10/11/2026 22:06:31.69] Disabling services that are not used or should be disabled
+[Sun 10/11/2026 22:06:31.80] Setting sysmain service mode based on RAM and System Disk type
+[Sun 10/11/2026 22:06:32.44] Memory: 16 GB
+[Sun 10/11/2026 22:06:32.46] Detecting Windows system drive media type...
+DETAIL: DiskNumber=1; BusType=NVMe; MediaType=; FriendlyName=KINGSTON SNV2S500G
+DETAIL: PhysicalDisk=KINGSTON SNV2S500G; MediaType=SSD; SpindleSpeed=0
+RESULT=SSD
+[Sun 10/11/2026 22:06:39.81] System Drive Type: SSD
+[Sun 10/11/2026 22:06:39.83] Non-rotational storage detected, including SSD or NVMe.
+[Sun 10/11/2026 22:06:39.84] Disabling SysMain...
+[Sun 10/11/2026 22:06:39.88] Done with services to disable
+[Sun 10/11/2026 22:06:39.90] Setting non-critical Windows services to manual startup
+[Sun 10/11/2026 22:06:39.92] They still function when needed but are not auto running on startup
+[Sun 10/11/2026 22:06:39.95] Many of these are manual by default anyway -FYI
+[Sun 10/11/2026 22:06:39.96] Some of this process is just to restore that behaviour in case something changed them
+[Sun 10/11/2026 22:06:41.97] Done with manual services
+[Sun 10/11/2026 22:06:41.98] Ensuring required services are set to automatic State
+[Sun 10/11/2026 22:06:42.00] This is just in case you used a previous utility that set the services incorrectly
+[Sun 10/11/2026 22:06:42.43] "Changing less essential services to delayed-auto"
+[Sun 10/11/2026 22:06:42.52] Applying queued service startup changes in one PowerShell session...
+At line:1 char:3222
++ ... ed[$key] = 'disabled';                 $preservedDisabledCount++;     ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token 'disabled';                 $preservedDisabledCount++;                 continue;             };       
+      if ($currentMode -eq $requestedMode) {                 Write-Output ('ALREADY' in expression or statement.
+At line:1 char:3222
++ ... ] -> requested demand);                 $configured[$key] = 'disabled ...
++                                                                  ~
+Missing closing ')' in expression.
+At line:1 char:5154
++ ... ('  Failed: ' + $failureCount); if ($failureCount -gt 0) { exit 1 } e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The string is missing the terminator: '.
+At line:1 char:3057
++ ... urrentMode -eq 'disabled' -and $requestedMode -eq 'demand') {         ...
++                                                                 ~
+Missing closing '}' in statement block or type definition.
+At line:1 char:1928
++ ...  requested mode ' + $requestedMode);         };         try {         ...
++                                                                 ~
+Missing closing '}' in statement block or type definition.
+At line:1 char:5225
++ ... + $failureCount); if ($failureCount -gt 0) { exit 1 } else { exit 0 }
++                                                                          ~
+The Try statement is missing its Catch or Finally block.
+At line:1 char:1407
++ ...        continue;     };     foreach ($service in $services) {         ...
++                                                                 ~
+Missing closing '}' in statement block or type definition.
+At line:1 char:563
++ ... eCount = 0; $configured = @{}; foreach ($line in $requests) {     if  ...
++                                                                 ~
+Missing closing '}' in statement block or type definition.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+[Sun 10/11/2026 22:06:43.16] WARNING: One or more service startup changes failed.
+[Sun 10/11/2026 22:06:43.18] WARNING: The service section completed with one or more failures.
+[Sun 10/11/2026 22:06:43.21] **********************************************************
+[Sun 10/11/2026 22:06:43.23] Enabling System-wide Registry Improvements
+[Sun 10/11/2026 22:06:43.25] **********************************************************
+[Sun 10/11/2026 22:06:43.27] 
+[Sun 10/11/2026 22:06:43.28] Disabling network throttling
+The operation completed successfully.
+[Sun 10/11/2026 22:06:43.34] Fixing IRP stack size for better network flow - MS default is 15 for 10mbps - do not set above 32 for stability
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:43.43] Optimize system responsiveness - 10 is optimal - setting to 0 actually clamps it to 20 - Microsoft Docs
+The operation completed successfully.
+[Sun 10/11/2026 22:06:43.48] Speed up shutdown time
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:43.58] Enabling long file system path support -why is this disabled by default Microsoft
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:43.68] Disabling the setting allowing hardware to install whatever software addon - LG Monitor McAffee Incident
+The operation completed successfully.
+[Sun 10/11/2026 22:06:43.74] Disable Webview dependency for Search - breaks nothing - puts search back into classic mode
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:44.15] Turning off telemetry data collection Local Machine
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:44.52] Disable privacy settings experience at first OOBE logon
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:44.81] Disable the lock screen which includes personalized ads - MS Spotlight ads- Default 0
+The operation completed successfully.
+[Sun 10/11/2026 22:06:44.87] Disabling Windows Platform Binary Table that allows vendors to execute programs at boot
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.03] Fix Network Data Usage Graph not working
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.13] Disabling Windows System Telemetry through
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.40] Disable Powershell telemetry
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.45] Disabling MS Edge Automatic Background Startup
+[Sun 10/11/2026 22:06:45.47] Disable Edge so-called start boost - Edge runs on startup even if you dont use it
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.53] Disable MS Edge from running in the background after close
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.58] Disable MS Edge exhaustive Edge first run experience
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.64] Disabling MS Edge submit user feedback
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.69] Disabling MS Edge shopping assistant ads
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.75] Enabling MS Edge PC gaming mode for lower CPU usage while Gaming
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.80] Disable MS Edge Sending Browser Usage DiagnosticData 0
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.86] Disabling Microsoft Recall from being enabled
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.91] Optional:Enable verbose logon-off status on screen
+[Sun 10/11/2026 22:06:45.92] replaces windows starting and shutting down messages with what its actually doing
+The operation completed successfully.
+[Sun 10/11/2026 22:06:45.98] System level registry tweaks completed
+[Sun 10/11/2026 22:06:46.01] **********************************************************
+[Sun 10/11/2026 22:06:46.02] Time for some bloat removal
+[Sun 10/11/2026 22:06:46.05] **********************************************************
+[Sun 10/11/2026 22:06:46.07] Remove and Disable Windows Co-pilot -standard version -NOT M365 copilot- machine wide
+The operation completed successfully.
+[Sun 10/11/2026 22:06:46.12] Removing existing Microsoft Co-Pilot installed package
+SKIPPED: No installed Microsoft Copilot package was found for the current execution account.
+NOTICE: Other user profiles were not enumerated.
+[Sun 10/11/2026 22:06:47.00] Removing Provisioned-package for Microsoft CoPilot
+No provisioned Microsoft.Copilot packages found.
+[Sun 10/11/2026 22:06:48.04] Configuring registry keys to prevent reinstallation through future updates. NOT M365 Copilot.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:48.28] Removing Bing Search
+[Sun 10/11/2026 22:06:48.31] Removing installed Microsoft Bing Search packages...
+SKIPPED: No installed Microsoft Bing Search package was found for the current execution account.
+NOTICE: Other user profiles were not enumerated.
+[Sun 10/11/2026 22:06:49.18] Removing provisioned-package for Microsoft BingSearch...
+SKIPPED: No provisioned Microsoft Bing Search packages found.
+[Sun 10/11/2026 22:06:50.10] Removing Taskbar Widgets that should have died with Vista because now they run an entire chromium browser process
+[Sun 10/11/2026 22:06:50.11] Stopping running Windows Widgets processes...
+SKIPPED: No running Widgets processes found.
+[Sun 10/11/2026 22:06:50.68] Removing installed Microsoft Widgets Platform Runtime packages...
+SKIPPED: No installed Microsoft Widgets Platform Runtime package was found for the current execution account.
+NOTICE: Other user profiles were not enumerated.
+[Sun 10/11/2026 22:06:51.37] Removing provisioned-package Microsoft Widgets...
+SKIPPED: No provisioned Microsoft Widgets Platform Runtime packages found.
+[Sun 10/11/2026 22:06:52.22] Removing provisioned Microsoft WebExperience packages...
+SKIPPED: No installed Windows Web Experience package was found for the current execution account.
+NOTICE: Other user profiles were not enumerated.
+[Sun 10/11/2026 22:06:52.93] Removing provisioned-package WebExperience
+SKIPPED: No provisioned Windows Web Experience packages found.
+[Sun 10/11/2026 22:06:53.73] **********************************************************
+[Sun 10/11/2026 22:06:53.74] Removing Telemetry Scheduled Tasks
+[Sun 10/11/2026 22:06:53.76] **********************************************************
+[Sun 10/11/2026 22:06:53.78] Disabling wasteful scheduled tasks
+[Sun 10/11/2026 22:06:53.80] Disabling Microsoft Office 14-16 telemetry scheduled tasks -if found...
+[Sun 10/11/2026 22:06:53.89] Disabling wasteful windows tasks
+[Sun 10/11/2026 22:06:54.03] Applying scheduled-task changes in one PowerShell session...
+SKIPPED: Task not found: \Microsoft\Office\OfficeTelemetryAgent
+SKIPPED: Task not found: \Microsoft\Office\OfficeTelemetryAgentFallBack
+SKIPPED: Task not found: \Microsoft\Office\OfficeTelemetryAgentLogon
+SKIPPED: Task not found: \Microsoft\Office\OfficeTelemetryAgentFallBack2016
+SKIPPED: Task not found: \Microsoft\Office\OfficeTelemetryAgentLogOn2016
+SKIPPED: Task not found: \Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser
+SKIPPED: Task already disabled: \Microsoft\Windows\Autochk\Proxy
+SKIPPED: Task already disabled: \Microsoft\Windows\Customer Experience Improvement Program\Consolidator
+SKIPPED: Task already disabled: \Microsoft\Windows\Customer Experience Improvement Program\UsbCeip
+SKIPPED: Task already disabled: \Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector
+SKIPPED: Task already disabled: \Microsoft\Windows\Feedback\Siuf\DmClient
+SKIPPED: Task already disabled: \Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload
+SKIPPED: Task already disabled: \Microsoft\Windows\Maps\MapsUpdateTask
+SKIPPED: Task already disabled: \Microsoft\Windows\Windows Error Reporting\QueueReporting
+[Sun 10/11/2026 22:06:56.63] Scheduled-task processing completed successfully.
+[Sun 10/11/2026 22:06:56.65] **********************************************************
+[Sun 10/11/2026 22:06:56.66] Enabling User-level Registry Improvements
+[Sun 10/11/2026 22:06:56.68] **********************************************************
+[Sun 10/11/2026 22:06:56.70] Starting per-user registry deployment...
+[Sun 10/11/2026 22:06:56.72] Processing loaded user hives
+[Sun 10/11/2026 22:06:56.82] ========= Apply Tweaks to User Registry Hives and Default ==============
+[Sun 10/11/2026 22:06:56.84] DEBUG ApplySettings called. Arg1=[HKEY_USERS\S-1-5-21-2985477860-407385669-36618709-1001]
+[Sun 10/11/2026 22:06:56.85] *****************************************************************
+[Sun 10/11/2026 22:06:56.87] Applying User Registry settings to HKEY_USERS\S-1-5-21-2985477860-407385669-36618709-1001
+[Sun 10/11/2026 22:06:56.88] *****************************************************************
+[Sun 10/11/2026 22:06:56.90] Speed up FileExplorer browsing and saving files by disabling Folder auto Discovery
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.05] Deleted Explorer Bags registry key.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.20] Deleted Explorer BagMRU registry key.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.30] Preference- Default Explorer to open at "This PC" as default instead of the quick menu
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.36] Disabling allowing Windows apps to run in the background systemwide
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.42] Enabling Game Mode always on which helps further reduce background system resource usage
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.48] Preference -Enabling end task from Taskbar - super useful to avoid opening task manager just to end a stalled app
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.54] Preference -Enabling show full right-click context menus in Windows 11
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.59] Disabling bing search in start menu -keep the start menu local
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.65] Enable allow Pinning more apps on the start menu for less wasted space -such a big start menu
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.71] Setting speed up menu show delay - Windows default is 400ms - why wait so long
+The operation completed successfully.
+[Sun 10/11/2026 22:06:57.77] Disabling some gaudi resource consuming desktop visual effects -explorer
+[Sun 10/11/2026 22:06:57.78] Setting visual effects setting to custom
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.09] WARNING: Could not set TaskbarDa for HKEY_USERS\S-1-5-21-2985477860-407385669-36618709-1001. Exit code: 1.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.26] Start Disabling User level ads in Windows
+[Sun 10/11/2026 22:06:58.27] Disable Explorer search box suggestions -Ads-
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.33] Disabling file explorer ads
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.38] Disable reocurring finish setup ads named "Suggest ways to get the most out of Windows"
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.44] Disabling lock screen tips and ads
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.49] Disabling personalized ads
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.54] Disabling welcome experience ads
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.60] Disabling settings ads
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.77] Disabling auto install of suggested apps - "Get more out of windows" ad space
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.82] Disabling general tips and ads - why are these together Microslop
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.88] Disabling home screen ads
+The operation completed successfully.
+[Sun 10/11/2026 22:06:58.93] Disabling Timeline Suggestions ads
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.02] Disable Windows Content Delivery
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.07] Disable automatic enabling of OEM and Preinstalled apps
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.28] Registry value already absent: PeriodInNanoSeconds
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.37] disable windows feeds for users
+ERROR: Access is denied.
+[Sun 10/11/2026 22:06:59.42] ERROR: Failed to set ...
+[Sun 10/11/2026 22:06:59.47] WARNING: Could not set ShellFeedsTaskbarViewMode for HKEY_USERS\S-1-5-21-2985477860-407385669-36618709-1001. Exit code: 1.
+[Sun 10/11/2026 22:06:59.48] NOTICE: The policy-level Windows Feeds setting was still applied successfully.
+[Sun 10/11/2026 22:06:59.50] Disabling start menu ads method 2
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.55] Disabling tailored experiences with telemetry
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.60] Preferrence- Disable the TaskView button in the taskbar - same as "Win tab" -clutter
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.66] Disable the people button in the taskbar
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.71] Enable right-click menu to auto end tasks from taskbar
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.77] Hide the meet now button on the taskbar
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.82] Set the searchbox taskbar to icon only for less wasted space
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.88] Disabling Cross-Device Resume -optional but reverse this if you sync your phone to your pc - honestly your web browser should do this - mostly web
+The operation completed successfully.
+[Sun 10/11/2026 22:06:59.95] Disable MS Co-pilot per user registry settings -standard version - not m365 copilot
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:00.08] --- Disable Microsoft Office logging
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:00.50] --- Disable Microsoft Office client telemetry
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:00.68] --- Disable Microsoft Office Customer Experience Improvement Program
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:00.78] --- Disable Microsoft Office feedback
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:00.87] Disabling sticky keys feature because leaving something on the shift-key is just as bad as capslock
+The operation completed successfully.
+[Sun 10/11/2026 22:07:00.93] Processing user profiles (NTUSER.DAT)
+[Sun 10/11/2026 22:07:00.95] Loading hive for C:\Users\paul
+[Sun 10/11/2026 22:07:01.00] Skipping offline load for C:\Users\paul. The profile hive may already be loaded or currently in use.
+[Sun 10/11/2026 22:07:01.01] Processing Default profile...
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.12] ========= Apply Tweaks to User Registry Hives and Default ==============
+[Sun 10/11/2026 22:07:01.13] DEBUG ApplySettings called. Arg1=[HKU\DefaultHive]
+[Sun 10/11/2026 22:07:01.15] *****************************************************************
+[Sun 10/11/2026 22:07:01.17] Applying User Registry settings to HKU\DefaultHive
+[Sun 10/11/2026 22:07:01.19] *****************************************************************
+[Sun 10/11/2026 22:07:01.20] Speed up FileExplorer browsing and saving files by disabling Folder auto Discovery
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.28] Deleted Explorer Bags registry key.
+[Sun 10/11/2026 22:07:01.33] Registry key already absent: BagMRU
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.43] Preference- Default Explorer to open at "This PC" as default instead of the quick menu
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.49] Disabling allowing Windows apps to run in the background systemwide
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.55] Enabling Game Mode always on which helps further reduce background system resource usage
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.61] Preference -Enabling end task from Taskbar - super useful to avoid opening task manager just to end a stalled app
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.67] Preference -Enabling show full right-click context menus in Windows 11
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.74] Disabling bing search in start menu -keep the start menu local
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.80] Enable allow Pinning more apps on the start menu for less wasted space -such a big start menu
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.86] Setting speed up menu show delay - Windows default is 400ms - why wait so long
+The operation completed successfully.
+[Sun 10/11/2026 22:07:01.92] Disabling some gaudi resource consuming desktop visual effects -explorer
+[Sun 10/11/2026 22:07:01.93] Setting visual effects setting to custom
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.27] WARNING: Could not set TaskbarDa for HKU\DefaultHive. Exit code: 1.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.45] Start Disabling User level ads in Windows
+[Sun 10/11/2026 22:07:02.46] Disable Explorer search box suggestions -Ads-
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.52] Disabling file explorer ads
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.58] Disable reocurring finish setup ads named "Suggest ways to get the most out of Windows"
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.64] Disabling lock screen tips and ads
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.69] Disabling personalized ads
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.75] Disabling welcome experience ads
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.80] Disabling settings ads
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:02.97] Disabling auto install of suggested apps - "Get more out of windows" ad space
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.03] Disabling general tips and ads - why are these together Microslop
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.08] Disabling home screen ads
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.14] Disabling Timeline Suggestions ads
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.24] Disable Windows Content Delivery
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.29] Disable automatic enabling of OEM and Preinstalled apps
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.50] Registry value already absent: PeriodInNanoSeconds
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.60] disable windows feeds for users
+ERROR: Access is denied.
+[Sun 10/11/2026 22:07:03.66] ERROR: Failed to set ...
+[Sun 10/11/2026 22:07:03.70] WARNING: Could not set ShellFeedsTaskbarViewMode for HKU\DefaultHive. Exit code: 1.
+[Sun 10/11/2026 22:07:03.73] NOTICE: The policy-level Windows Feeds setting was still applied successfully.
+[Sun 10/11/2026 22:07:03.75] Disabling start menu ads method 2
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.80] Disabling tailored experiences with telemetry
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.86] Preferrence- Disable the TaskView button in the taskbar - same as "Win tab" -clutter
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.92] Disable the people button in the taskbar
+The operation completed successfully.
+[Sun 10/11/2026 22:07:03.97] Enable right-click menu to auto end tasks from taskbar
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.03] Hide the meet now button on the taskbar
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.08] Set the searchbox taskbar to icon only for less wasted space
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.14] Disabling Cross-Device Resume -optional but reverse this if you sync your phone to your pc - honestly your web browser should do this - mostly web
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.20] Disable MS Co-pilot per user registry settings -standard version - not m365 copilot
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.33] --- Disable Microsoft Office logging
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.76] --- Disable Microsoft Office client telemetry
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:04.93] --- Disable Microsoft Office Customer Experience Improvement Program
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:05.02] --- Disable Microsoft Office feedback
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:05.11] Disabling sticky keys feature because leaving something on the shift-key is just as bad as capslock
+The operation completed successfully.
+The operation completed successfully.
+[Sun 10/11/2026 22:07:05.23] Default profile updated successfully.
+[Sun 10/11/2026 22:07:05.25] ===== COMPLETE =====
+[Sun 10/11/2026 22:07:05.27] Done. Log file: C:\Users\paul\Projects\Formulae\ghostwipe\scripts\TBOKwinOptimizer-DAXXTROPEZZ-20261011-220545.log
+[Sun 10/11/2026 22:07:05.28] ****************************ALL FINISHED******************************
+[Sun 10/11/2026 22:07:05.30] .
+[Sun 10/11/2026 22:07:05.32] .    IF THIS SCRIPT HELPED YOU OUT - CONSIDER BUYING ME A COFFEE
+[Sun 10/11/2026 22:07:05.34] .         "https://buymeacoffee.com/thebeardofl"
+[Sun 10/11/2026 22:07:05.36] .
+[Sun 10/11/2026 22:07:05.37] ****************************ALL FINISHED******************************
+[Sun 10/11/2026 22:07:05.39] A REBOOT IS HIGHLY RECOMMENDED FOR ALL THE SETTINGS TO APPLY PROPERLY
+[Sun 10/11/2026 22:07:15.73] Script exiting.
