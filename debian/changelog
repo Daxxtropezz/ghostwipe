@@ -1,3 +1,15 @@
+ghostwipe (2.1.4~noble) noble; urgency=medium
+
+  * Security hardening for cleanup and logging; correct release metadata.
+
+ -- Daxxtropezz <miraflores.john@gmail.com>  Tue, 08 Dec 2026 19:48:23 +0800
+
+ghostwipe (2.1.4~jammy) jammy; urgency=medium
+
+  * Security hardening for cleanup and logging; correct release metadata.
+
+ -- Daxxtropezz <miraflores.john@gmail.com>  Tue, 08 Dec 2026 19:47:22 +0800
+
 ghostwipe (2.1.4~resolute) resolute; urgency=medium
 
   * Security hardening for cleanup and logging; correct release metadata.
